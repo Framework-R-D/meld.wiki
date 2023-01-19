@@ -1,1 +1,1 @@
-# Framework preliminaries
+What is a framework for?
