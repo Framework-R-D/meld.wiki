@@ -42,12 +42,12 @@ public:
   void produce(art::Event& e, // ← 3
                art::ProcessingFrame const&) override
   {
-    //                1                  4                      4
-    //                ↓                  ↓                      ↓
+                  //  1                  4                      4
+                  //  ↓                  ↓                      ↓
     auto const sum = add(e.getProduct(i_token), e.getProduct(j_token));
     e.put(std::make_unique<int>(sum), "sum");
-    //                                  ↑
-    //                                  5
+                                    //  ↑
+                                    //  5
   }
 private:
   art::ProductToken<int> i_token;
@@ -66,7 +66,7 @@ DEFINE_ART_MODULE(Adder);
 DEFINE_MODULE(m) {
   using namespace meld::concurrency;
   m.declare_transform(add).concurrency(unlimited).input("i", "j").output("sum");
-  //                   ↑                   ↑             ↑    ↑            ↑
-  //                   1                   2             4    4            5
+                   //  ↑                   ↑             ↑    ↑            ↑
+                   //  1                   2             4    4            5
 }
 ```
