@@ -64,6 +64,7 @@ DEFINE_ART_MODULE(Adder);
 #include "meld/module.hpp"
 
 DEFINE_MODULE(m) {
+  using namespace meld::concurrency;
   m.declare_transform(add).concurrency(unlimited).input("i", "j").output("sum");
   //                   ↑                   ↑             ↑    ↑            ↑
   //                   1                   2             4    4            5
