@@ -177,3 +177,92 @@ DEFINE_MODULE(m) {
 ```
 </td>
 </tr>
+</table>
+
+### Multi-threaded
+
+<table><tr>
+<td><b>art</b></td>
+<td><b>Meld</b></td>
+</tr>
+<tr><td>
+
+```C++
+class Squarer : public SharedProducer {
+  using counts_t = 
+    tbb::concurrent_hash_map<SubRunID, std::size_t>;
+  using accessor = counts_t::accessor;
+
+public:
+  Squarer(ParameterSet const& pset) 
+    : EDProducer{pset} 
+    , token_{consumes<int>("number"}
+  {
+    produces<int>("squared_number");
+  }
+
+  void produce(Event& e) override 
+  { 
+    auto number = e.getProduct(token_);
+    auto result = make_shared<int>(number * number);
+    e.put(move(result), "squared_number"); 
+    if (accessor a; counts_.insert(a, e.subRunID()) {
+      ++a->second;
+    }
+  }
+
+  void endSubRun(SubRun& sr) override
+  {
+     if (accessor a; counts_.find(a, sr.id()) {
+       spdlog::info("Processed {} numbers for subrun {}", 
+                    a->second(),
+                    sr.id());
+       counts_.erase(a);
+     }
+  }
+
+private:
+  ProductToken<int> token_;
+  counts_t counts_{};
+};
+
+DEFINE_ART_MODULE(Squarer)
+```
+</td><td>
+
+```C++
+int square(int number) 
+{
+  return number * number;
+}
+
+void count_squared_numbers(std::atomic<int>& count, 
+                           int /*squared_number*/) 
+{
+  return ++count;
+}
+
+void print(meld::handle<int> total_count) 
+{
+  spdlog::info("Processed {} numbers for subrun {}", 
+               *total_count,
+               total_count.id());
+}
+
+DEFINE_MODULE(m) {
+  m.declare_transform(square)
+      .concurrency(unlimited)
+      .react_to("number")
+      .output("squared_number");
+  m.declare_reduction(n_counts, 0)
+      .over("subrun")
+      .concurrency(unlimited)
+      .react_to("squared_number")
+      .output(temporary("result"));
+  m.declare_monitor(print)
+      .concurrency(unlimited)
+      .react_to("result");
+}
+```
+</td>
+</tr>
