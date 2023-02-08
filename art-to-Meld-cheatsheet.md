@@ -35,14 +35,16 @@ DEFINE_ART_MODULE(MyAccumulator)
 </td><td>
 
 ```C++
-void accumulate(int& current_count, meld::level_id const&) {
+void accumulate(int& current_count, meld::level_id const&) 
+{
   ++current_count;
 }
 
 DEFINE_MODULE(m) {
   m.declare_reduction("Accumulator", accumulate, 0)
+   .over("subrun")
    .concurrency(serial)
-   .input("id")
+   .react_to("id")
    .output("sum");
 }
 ```
