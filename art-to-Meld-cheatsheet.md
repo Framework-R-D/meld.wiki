@@ -9,8 +9,7 @@
 ```C++
 class Squarer : public SharedProducer {
 public:
-  MyAccumulator(ParameterSet const& pset,
-                ProcessingFrame const&) 
+  Squarer(ParameterSet const& pset, ProcessingFrame const&) 
     : SharedProducer{pset} 
     , token_{consumes<int>("number"}
   {
@@ -100,3 +99,50 @@ DEFINE_MODULE(m) {
 }
 ```
 </td></tr></table>
+
+## Transformations with summaries
+
+### Single-threaded
+
+<table><tr>
+<td><b>art</b></td>
+<td><b>Meld</b></td>
+</tr>
+<tr><td>
+
+```C++
+class Squarer : public EDProducer {
+public:
+  Squarer(ParameterSet const& pset) 
+    : EDProducer{pset} 
+    , token_{consumes<int>("number"}
+  {
+    produces<int>("squared_number");
+  }
+
+  void produce(Event& e) override 
+  { 
+    auto number = e.getProduct(token_);
+    auto result = make_shared<int>(number * number);
+    e.put(move(result), "squared_number"); 
+    ++processed_events_;
+  }
+
+  void endSubRun(SubRun& sr) override
+  {
+     spdlog::info("Processed {} events for subrun {}", 
+                  processed_events_,
+                  sr.id())
+     processed_events_ = {};
+  }
+
+private:
+  ProductToken<int> token_;
+  std::size_t processed_events_{};
+};
+
+DEFINE_ART_MODULE(Squarer)
+```
+</td><td>
+</td>
+</tr>
