@@ -132,7 +132,7 @@ public:
   {
      spdlog::info("Processed {} events for subrun {}", 
                   processed_events_,
-                  sr.id())
+                  sr.id());
      processed_events_ = {};
   }
 
@@ -145,4 +145,17 @@ DEFINE_ART_MODULE(Squarer)
 ```
 </td><td>
 </td>
+```C++
+int square(int number) 
+{
+  return number * number;
+}
+
+DEFINE_MODULE(m) {
+  m.declare_transform(square)
+   .concurrency(unlimited)
+   .react_to("number")
+   .output("squared_number");
+}
+```
 </tr>
