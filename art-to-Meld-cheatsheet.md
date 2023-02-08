@@ -1,3 +1,50 @@
+## Transformations
+
+<table><tr>
+<td><b>art</b></td>
+<td><b>Meld</b></td>
+</tr>
+<tr><td>
+
+```C++
+class Squarer : public art::EDProducer {
+public:
+  MyAccumulator(ParameterSet const& pset) 
+    : EDProducer{pset} 
+    , token_{consumes<int>(pset.get<art::InputTag>("tag")}
+  {
+    produces<int>("squared_number");
+  }
+
+  void produce(art::Event&) override 
+  { 
+    auto number = e.getProduct(token_);
+    e.put(std::make_shared<int>(number * number), "squared_number"); 
+  }
+
+private:
+  art::ProductToken<int> token_;
+};
+
+DEFINE_ART_MODULE(Squarer)
+```
+</td><td>
+
+```C++
+int square(int const number) 
+{
+  return number * number;
+}
+
+DEFINE_MODULE(m) {
+  m.declare_transform(square)
+   .concurrency(serial)
+   .react_to("number")
+   .output("squared_number");
+}
+```
+</td></tr></table>
+
 ## Reductions
 
 <table><tr>
