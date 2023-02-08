@@ -12,7 +12,7 @@ public:
   MyAccumulator(ParameterSet const& pset,
                 ProcessingFrame const&) 
     : SharedProducer{pset} 
-    , token_{consumes<int>(pset.get<InputTag>("tag")}
+    , token_{consumes<int>("number"}
   {
     produces<int>("squared_number");
     async<InEvent>();
