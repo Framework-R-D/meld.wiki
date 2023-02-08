@@ -19,7 +19,8 @@ public:
   void produce(art::Event&) override 
   { 
     auto number = e.getProduct(token_);
-    e.put(std::make_shared<int>(number * number), "squared_number"); 
+    auto result = std::make_shared<int>(number * number);
+    e.put(move(result), "squared_number"); 
   }
 
 private:
