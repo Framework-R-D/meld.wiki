@@ -11,7 +11,7 @@ class Squarer : public art::EDProducer {
 public:
   MyAccumulator(ParameterSet const& pset) 
     : EDProducer{pset} 
-    , token_{consumes<int>(pset.get<art::InputTag>("tag")}
+    , token_{consumes<int>(pset.get<InputTag>("tag")}
   {
     produces<int>("squared_number");
   }
@@ -19,12 +19,12 @@ public:
   void produce(art::Event&) override 
   { 
     auto number = e.getProduct(token_);
-    auto result = std::make_shared<int>(number * number);
+    auto result = make_shared<int>(number * number);
     e.put(move(result), "squared_number"); 
   }
 
 private:
-  art::ProductToken<int> token_;
+  ProductToken<int> token_;
 };
 
 DEFINE_ART_MODULE(Squarer)
