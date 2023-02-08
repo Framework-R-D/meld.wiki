@@ -144,7 +144,7 @@ private:
 DEFINE_ART_MODULE(Squarer)
 ```
 </td><td>
-</td>
+
 ```C++
 int square(int number) 
 {
@@ -158,4 +158,5 @@ DEFINE_MODULE(m) {
    .output("squared_number");
 }
 ```
+</td>
 </tr>
