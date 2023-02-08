@@ -9,7 +9,8 @@
 ```C++
 class MyAccumulator : public art::EDProducer {
 public:
-  MyAccumulator(ParameterSet const& pset) : EDProducer{pset} 
+  MyAccumulator(ParameterSet const& pset) 
+    : EDProducer{pset} 
   {
     produces<int, art::InSubRun>("sum");
   }
