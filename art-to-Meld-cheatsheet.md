@@ -38,7 +38,7 @@ int square(int number)
   return number * number;
 }
 
-DEFINE_MODULE(m) {
+DEFINE_MODULE(m, pset) {
   m.declare_transform(square)
       .concurrency(unlimited)
       .react_to("number")
