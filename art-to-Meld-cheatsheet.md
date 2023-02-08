@@ -11,7 +11,7 @@ class Squarer : public SharedProducer {
 public:
   Squarer(ParameterSet const& pset, ProcessingFrame const&) 
     : SharedProducer{pset} 
-    , token_{consumes<int>("number"}
+    , token_{consumes<int>(pset.get<InputTag>("input_tag"))}
   {
     produces<int>("squared_number");
     async<InEvent>();
@@ -20,7 +20,7 @@ public:
   void produce(Event&, ProcessingFrame const&) override 
   { 
     auto number = e.getProduct(token_);
-    auto result = make_shared<int>(number * number);
+    auto result = make_unique<int>(number * number);
     e.put(move(result), "squared_number"); 
   }
 
@@ -41,7 +41,7 @@ int square(int number)
 DEFINE_MODULE(m, pset) {
   m.declare_transform(square)
       .concurrency(unlimited)
-      .react_to("number")
+      .react_to(pset.get<InputTag>("input_tag"))
       .output("squared_number");
 }
 ```
@@ -114,7 +114,7 @@ class Squarer : public EDProducer {
 public:
   Squarer(ParameterSet const& pset) 
     : EDProducer{pset} 
-    , token_{consumes<int>("number"}
+    , token_{consumes<int>(pset.get<InputTag>("input_tag"))}
   {
     produces<int>("squared_number");
   }
@@ -122,7 +122,7 @@ public:
   void produce(Event& e) override 
   { 
     auto number = e.getProduct(token_);
-    auto result = make_shared<int>(number * number);
+    auto result = make_unique<int>(number * number);
     e.put(move(result), "squared_number"); 
     ++processed_numbers_;
   }
@@ -163,16 +163,16 @@ void print(meld::handle<int> total_count)
                total_count.id());
 }
 
-DEFINE_MODULE(m) {
+DEFINE_MODULE(m, pset) {
   m.declare_transform(square)
-      .react_to("number")
+      .react_to(pset.get<InputTag>("input_tag")
       .output("squared_number");
   m.declare_reduction(n_counts, 0)
       .over("subrun")
-      .react_to("squared_number")
+      .react_to("this_module:squared_number")
       .output(temporary("result"));
   m.declare_monitor(print)
-      .react_to("result");
+      .react_to("this_module:result");
 }
 ```
 </td>
@@ -194,14 +194,16 @@ class Squarer : public SharedProducer {
   using accessor = counts_t::accessor;
 
 public:
-  Squarer(ParameterSet const& pset) 
-    : EDProducer{pset} 
-    , token_{consumes<int>("number"}
+  Squarer(ParameterSet const& pset, ProcessingFrame const&) 
+    : SharedProducer{pset} 
+    , token_{consumes<int>(pset.get<InputTag>("input_tag"))}
   {
     produces<int>("squared_number");
+    async<InEvent>();
+    async<InSubRun>();
   }
 
-  void produce(Event& e) override 
+  void produce(Event& e, ProcessingFrame const&) override 
   { 
     auto number = e.getProduct(token_);
     auto result = make_shared<int>(number * number);
@@ -211,7 +213,7 @@ public:
     }
   }
 
-  void endSubRun(SubRun& sr) override
+  void endSubRun(SubRun& sr, ProcessingFrame const&) override
   {
      if (accessor a; counts_.find(a, sr.id()) {
        spdlog::info("Processed {} numbers for subrun {}", 
@@ -249,19 +251,19 @@ void print(meld::handle<int> total_count)
                total_count.id());
 }
 
-DEFINE_MODULE(m) {
+DEFINE_MODULE(m, pset) {
   m.declare_transform(square)
       .concurrency(unlimited)
-      .react_to("number")
+      .react_to(pset.get<InputTag>("input_tag"))
       .output("squared_number");
   m.declare_reduction(n_counts, 0)
       .over("subrun")
       .concurrency(unlimited)
-      .react_to("squared_number")
+      .react_to("this_module:squared_number")
       .output(temporary("result"));
   m.declare_monitor(print)
       .concurrency(unlimited)
-      .react_to("result");
+      .react_to("this_module:result");
 }
 ```
 </td>
