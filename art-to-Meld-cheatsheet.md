@@ -125,20 +125,20 @@ public:
     auto number = e.getProduct(token_);
     auto result = make_shared<int>(number * number);
     e.put(move(result), "squared_number"); 
-    ++processed_events_;
+    ++processed_numbers_;
   }
 
   void endSubRun(SubRun& sr) override
   {
-     spdlog::info("Processed {} events for subrun {}", 
-                  processed_events_,
+     spdlog::info("Processed {} numbers for subrun {}", 
+                  processed_numbers_,
                   sr.id());
-     processed_events_ = {};
+     processed_numbers_ = {};
   }
 
 private:
   ProductToken<int> token_;
-  std::size_t processed_events_{};
+  std::size_t processed_numbers_{};
 };
 
 DEFINE_ART_MODULE(Squarer)
@@ -149,6 +149,18 @@ DEFINE_ART_MODULE(Squarer)
 int square(int number) 
 {
   return number * number;
+}
+
+void n_results(int& count, int /*squared_number*/) 
+{
+  return ++count;
+}
+
+void print(meld::handle<int> total_count) 
+{
+  spdlog::info("Processed {} numbers for subrun {}", 
+               *total_count,
+               total_count.id());
 }
 
 DEFINE_MODULE(m) {
