@@ -165,7 +165,6 @@ void print(meld::handle<int> total_count)
 
 DEFINE_MODULE(m) {
   m.declare_transform(square)
-      .concurrency(unlimited)
       .react_to("number")
       .output("squared_number");
   m.declare_reduction(n_counts, 0)
