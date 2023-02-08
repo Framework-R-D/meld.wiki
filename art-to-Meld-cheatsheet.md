@@ -40,9 +40,9 @@ int square(int number)
 
 DEFINE_MODULE(m) {
   m.declare_transform(square)
-   .concurrency(unlimited)
-   .react_to("number")
-   .output("squared_number");
+      .concurrency(unlimited)
+      .react_to("number")
+      .output("squared_number");
 }
 ```
 </td></tr></table>
@@ -92,10 +92,9 @@ void accumulate(int& current_count,
 
 DEFINE_MODULE(m) {
   m.declare_reduction(accumulate, 0)
-   .over("subrun")
-   .concurrency(serial)
-   .react_to("id")
-   .output("sum");
+      .over("subrun")
+      .react_to("id")
+      .output("sum");
 }
 ```
 </td></tr></table>
@@ -151,7 +150,7 @@ int square(int number)
   return number * number;
 }
 
-void count_squared_numbers(std::atomic<int>& count, 
+void count_squared_numbers(int& count, 
                            int /*squared_number*/) 
 {
   return ++count;
