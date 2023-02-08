@@ -151,7 +151,7 @@ int square(int number)
   return number * number;
 }
 
-void count_squared_numbers(int& count, 
+void count_squared_numbers(std::atomic<int>& count, 
                            int /*squared_number*/) 
 {
   return ++count;
@@ -171,11 +171,9 @@ DEFINE_MODULE(m) {
       .output("squared_number");
   m.declare_reduction(n_counts, 0)
       .over("subrun")
-      .concurrency(serial)
       .react_to("squared_number")
       .output(temporary("result"));
   m.declare_monitor(print)
-      .concurrency(unlimited)
       .react_to("result");
 }
 ```
