@@ -151,7 +151,8 @@ int square(int number)
   return number * number;
 }
 
-void n_results(int& count, int /*squared_number*/) 
+void count_squared_numbers(int& count, 
+                           int /*squared_number*/) 
 {
   return ++count;
 }
@@ -165,9 +166,17 @@ void print(meld::handle<int> total_count)
 
 DEFINE_MODULE(m) {
   m.declare_transform(square)
-   .concurrency(unlimited)
-   .react_to("number")
-   .output("squared_number");
+      .concurrency(unlimited)
+      .react_to("number")
+      .output("squared_number");
+  m.declare_reduction(n_counts, 0)
+      .over("subrun")
+      .concurrency(serial)
+      .react_to("squared_number")
+      .output(temporary("result"));
+  m.declare_monitor(print)
+      .concurrency(unlimited)
+      .react_to("result");
 }
 ```
 </td>
