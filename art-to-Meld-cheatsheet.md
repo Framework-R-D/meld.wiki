@@ -7,16 +7,18 @@
 <tr><td>
 
 ```C++
-class Squarer : public art::EDProducer {
+class Squarer : public SharedProducer {
 public:
-  MyAccumulator(ParameterSet const& pset) 
-    : EDProducer{pset} 
+  MyAccumulator(ParameterSet const& pset,
+                ProcessingFrame const&) 
+    : SharedProducer{pset} 
     , token_{consumes<int>(pset.get<InputTag>("tag")}
   {
     produces<int>("squared_number");
+    async<InEvent>();
   }
 
-  void produce(art::Event&) override 
+  void produce(Event&, ProcessingFrame const&) override 
   { 
     auto number = e.getProduct(token_);
     auto result = make_shared<int>(number * number);
@@ -32,14 +34,14 @@ DEFINE_ART_MODULE(Squarer)
 </td><td>
 
 ```C++
-int square(int const number) 
+int square(int number) 
 {
   return number * number;
 }
 
 DEFINE_MODULE(m) {
   m.declare_transform(square)
-   .concurrency(serial)
+   .concurrency(unlimited)
    .react_to("number")
    .output("squared_number");
 }
