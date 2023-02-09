@@ -153,7 +153,7 @@ int square(int number)
 void count_squared_numbers(int& count, 
                            int /*squared_number*/) 
 {
-  return ++count;
+  ++count;
 }
 
 void print(meld::handle<int> total_count) 
@@ -165,9 +165,9 @@ void print(meld::handle<int> total_count)
 
 DEFINE_MODULE(m, pset) {
   m.declare_transform(square)
-      .react_to(pset.get<InputTag>("input_tag")
+      .react_to(pset.get<InputTag>("input_tag"))
       .output("squared_number");
-  m.declare_reduction(n_counts, 0)
+  m.declare_reduction(count_squared_numbers, 0)
       .over("subrun")
       .react_to("this_module:squared_number")
       .output(temporary("result"));
@@ -256,7 +256,7 @@ DEFINE_MODULE(m, pset) {
       .concurrency(unlimited)
       .react_to(pset.get<InputTag>("input_tag"))
       .output("squared_number");
-  m.declare_reduction(n_counts, 0)
+  m.declare_reduction(count_squared_numbers, 0)
       .over("subrun")
       .concurrency(unlimited)
       .react_to("this_module:squared_number")
