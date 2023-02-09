@@ -241,7 +241,7 @@ int square(int number)
 void count_squared_numbers(std::atomic<int>& count, 
                            int /*squared_number*/) 
 {
-  return ++count;
+  ++count;
 }
 
 void print(meld::handle<int> total_count) 
