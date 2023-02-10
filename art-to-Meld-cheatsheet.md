@@ -1,5 +1,7 @@
 ## Transformations
 
+<details>
+
 <table><tr>
 <td><b>art</b></td>
 <td><b>Meld</b></td>
@@ -46,8 +48,11 @@ DEFINE_MODULE(m, pset) {
 }
 ```
 </td></tr></table>
+</details>
 
 ## Reductions
+
+<details>
 
 <table><tr>
 <td><b>art</b></td>
@@ -99,7 +104,11 @@ DEFINE_MODULE(m) {
 ```
 </td></tr></table>
 
+</details>
+
 ## Transformations with summaries
+
+<details><summary>Single-threaded</summary>
 
 ### Single-threaded
 
@@ -178,6 +187,10 @@ DEFINE_MODULE(m, pset) {
 </td>
 </tr>
 </table>
+
+</details>
+
+<details><summary>Multi-threaded</summary>
 
 ### Multi-threaded
 
@@ -268,3 +281,5 @@ DEFINE_MODULE(m, pset) {
 ```
 </td>
 </tr>
+
+</details>
