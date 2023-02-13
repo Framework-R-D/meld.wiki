@@ -15,7 +15,7 @@ In what follows below, we define a `Name` to be any sequence of characters that 
 For the framework to lookup a data product, the above fields are encoded in a string of the form:
 
 <ul>
-$\tt{\textcolor{red}{[level\ path\ spec/]}\textcolor{gray}{[module\ name]}\textcolor{blue}{[@node\ name]}[:]product\ name}$
+$\tt{\textcolor{red}{[level\ path\ spec/]}[\textcolor{gray}{[module\ name]}\textcolor{blue}{[@node\ name]}:]product\ name}$
 </ul>
 
 - **`level path spec`** denotes the data-processing level in which the data product should be searched.  Allowed options include:
@@ -34,4 +34,4 @@ $\tt{\textcolor{red}{[level\ path\ spec/]}\textcolor{gray}{[module\ name]}\textc
 - The `product name` is always required.
 - The `node name` is always required for looking up products created in a previous process; it is not required if looking up products in the current process so long as the framework can unambiguously infer which node is intended by the user.
 - The `module name` is always required when looking up products created in a previous process.  It is not required for looking up products created in the current process if no modules are used.
-- If `module name` and or `node name` are specified, the colon (`:`) is required
+- If `module name` and/or `node name` are specified, the colon (`:`) is required
