@@ -111,7 +111,7 @@ DEFINE_MODULE(m) {
       .output("sum");
 }
 
-// Option 1
+// Option 2
 DEFINE_MODULE(m) {
   m.with(accumulate, 0)
       .reduce_all("id")
