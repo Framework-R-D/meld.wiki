@@ -189,6 +189,7 @@ void print(meld::handle<int> total_count)
                total_count.id());
 }
 
+// Option 1
 DEFINE_MODULE(m, pset) {
   m.declare_transform(square)
       .react_to(pset.get<InputTag>("input_tag"))
@@ -199,6 +200,18 @@ DEFINE_MODULE(m, pset) {
       .output(temporary("result"));
   m.declare_monitor(print)
       .react_to("this_module:result");
+
+// Option 2
+DEFINE_MODULE(m, pset) {
+  m.with(square)
+      .transform_each(pset.get<InputTag>("input_tag"))
+      .to("squared_number");
+  m.with(count_squared_numbers, 0)
+      .reduce_all("this_module:squared_number")
+      .in("subrun")
+      .to(temporary("result"));
+  m.with(print)
+      .monitor_each("this_module:result");
 }
 ```
 </td>
@@ -281,6 +294,7 @@ void print(meld::handle<int> total_count)
                total_count.id());
 }
 
+// Option 1
 DEFINE_MODULE(m, pset) {
   m.declare_transform(square)
       .concurrency(unlimited)
@@ -294,6 +308,19 @@ DEFINE_MODULE(m, pset) {
   m.declare_monitor(print)
       .concurrency(unlimited)
       .react_to("this_module:result");
+}
+
+// Option 2
+DEFINE_MODULE(m, pset) {
+  m.with(square).and_concurrency(unlimited)
+      .transform_each(pset.get<InputTag>("input_tag"))
+      .to("squared_number");
+  m.with(count_squared_numbers, 0).and_concurrency(unlimited)
+      .reduce_all("this_module:squared_number")
+      .in("subrun")
+      .to(temporary("result"));
+  m.with(print).and_concurrency(unlimited)
+      .monitor_each("this_module:result");
 }
 ```
 </td>
