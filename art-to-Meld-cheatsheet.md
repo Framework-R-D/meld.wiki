@@ -40,11 +40,19 @@ int square(int number)
   return number * number;
 }
 
+// Option 1
 DEFINE_MODULE(m, pset) {
   m.declare_transform(square)
       .concurrency(unlimited)
       .react_to(pset.get<InputTag>("input_tag"))
       .output("squared_number");
+}
+
+// Option 2
+DEFINE_MODULE(m, pset) {
+  m.with(square).and_concurrency(unlimited)
+      .transform_each(pset.get<InputTag>("input_tag"))
+      .to("squared_number");
 }
 ```
 </td></tr></table>
@@ -95,11 +103,20 @@ void accumulate(int& current_count,
   ++current_count;
 }
 
+// Option 1
 DEFINE_MODULE(m) {
   m.declare_reduction(accumulate, 0)
       .over("subrun")
       .react_to("id")
       .output("sum");
+}
+
+// Option 1
+DEFINE_MODULE(m) {
+  m.with(accumulate, 0)
+      .reduce_all("id")
+      .in("run")
+      .to("sum");
 }
 ```
 </td></tr></table>
