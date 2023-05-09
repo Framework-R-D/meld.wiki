@@ -15,6 +15,28 @@ where $\mathcal{D}$ is the *domain* of the higher-order function.
 
 ## Function domains
 
+Consider the graph below (previously described [here](https://github.com/knoepfel/meld/wiki/Data-centric-graph-processing)):
+
+<img src="https://github.com/knoepfel/meld/assets/7603566/b0c93b3c-8308-4529-90dd-bac0dc193845" width=25%>
+
+There are three explicit domains in the above figure:
+
+- $\mathcal{R}$, which corresponds to a *run*,
+- $\mathcal{S_\alpha}$, which corresponds to a collection of *subruns*, and
+- $\mathcal{E_n}$, which corresponds to a collection of *events*.
+
+The mappings depicted in the graph above are representable mathematically as:
+
+<ul>
+  $\left\{(a)_8 \xrightarrow{f} (b)_8\right\} \in \mathcal{E_n}$
+</ul>
+<ul>
+  $\left\{(c)_8 \xrightarrow{g_0} (K)_4\right\} \in \mathcal{S_\alpha}$
+</ul>
+<ul>
+  $\left\{(J,K)_4 \xrightarrow{h_0} (W)_1\right\} \in \mathcal{R}$
+</ul>
+
 ## Supported higher-order functions
 
 Meld's supported higher-order functions are shown in the table below.
