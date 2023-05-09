@@ -13,6 +13,8 @@ The first item above applies for framework contexts.  In particular, the framewo
 
 where $\mathcal{D}$ is the *domain* of the higher-order function.
 
+## Function domains
+
 ## Supported higher-order functions
 
 Meld's supported higher-order functions are shown in the table below.
