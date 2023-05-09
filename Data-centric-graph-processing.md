@@ -1,1 +1,3 @@
 In most graph-processing applications...
+
+<img src="https://github.com/knoepfel/meld/assets/7603566/b0c93b3c-8308-4529-90dd-bac0dc193845" width=25%>
