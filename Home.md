@@ -19,7 +19,3 @@ Each of these aspects is discussed below:
 
 - [Data-centric graph processing](https://github.com/knoepfel/meld/wiki/Data-centric-graph-processing)
 - [Higher-order functions](https://github.com/knoepfel/meld/wiki/Higher-order-functions)
-
-## Higher-order functions
-
-## User-defined operations
