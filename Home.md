@@ -15,7 +15,10 @@ frameworks job as:
 2. User-defined functions that serve as operations to...
 3. Framework-provided higher-order functions.
 
-Each of these aspects is discussed below.
+Each of these aspects is discussed below:
+
+- [Data-centric graph processing](https://github.com/knoepfel/meld/wiki/Data-centric-graph-processing)
+- [Higher-order functions](https://github.com/knoepfel/meld/wiki/Higher-order-functions)
 
 ## Data-centric graph processing
 
