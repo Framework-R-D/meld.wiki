@@ -1,6 +1,4 @@
-# Meld
-
-Exploratory work to meet DUNE's processing needs.
+Meld is a project for exploring what is necessary meet DUNE's framework needs.
 
 ## Motivation
 
@@ -25,10 +23,10 @@ Each of these aspects is discussed below.
 
 | Higher-order function   | Product sequence mapping | User operation        |
 | ----------------------- | ------------------------ | --------------------- |
-| **Transform** (map)     | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_n`$ | $`f(a) \rightarrow b`$ |
-| **Filter**              | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{a})_m`$ | $`f(a) \rightarrow \text{Bool}`$ |
-| **Monitor**             | $`(\boldsymbol{a})_n \xrightarrow{f} (\ \ )_0`$ | $`f(a) \rightarrow \text{Void}`$ |
-| **Reduction** (fold)    | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_1`$ | $`f(a, b) \rightarrow b`$ |
-| **Splitter** (unfold)   | $`(\boldsymbol{a})_1 \xrightarrow{f} (\boldsymbol{b})_n`$ | $`f(a) \rightarrow (b)_p`$ |
+| **Transform** (map)     | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_n`$ | $`f(\boldsymbol{a}) \rightarrow \boldsymbol{b}`$ |
+| **Filter**              | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{a})_m`$ | $`f(\boldsymbol{a}) \rightarrow \text{Bool}`$ |
+| **Monitor**             | $`(\boldsymbol{a})_n \xrightarrow{f} (\ \ )_0`$ | $`f(\boldsymbol{a}) \rightarrow \text{Void}`$ |
+| **Reduction** (fold)    | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_1`$ | $`f(\boldsymbol{a}, \boldsymbol{b}) \rightarrow \boldsymbol{b}`$ |
+| **Splitter** (unfold)   | $`(\boldsymbol{a})_1 \xrightarrow{f} (\boldsymbol{b})_n`$ | $`f(\boldsymbol{a}) \rightarrow (\boldsymbol{b})_p`$ |
 
 ## User-defined operations
