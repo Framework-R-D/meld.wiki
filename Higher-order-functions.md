@@ -22,5 +22,5 @@ Meld's supported higher-order functions are shown in the table below.
 | **Transform** (map)     | $(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_n$ | $f(\boldsymbol{a}) \rightarrow \boldsymbol{b}$ |
 | **Filter**              | $(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{a})_m$ | $f(\boldsymbol{a}) \rightarrow \text{Bool}$ |
 | **Monitor**             | $(\boldsymbol{a})_n \xrightarrow{f} (\ \ )_0$ | $f(\boldsymbol{a}) \rightarrow \text{Void}$ |
-| **Reduction** (fold)    | $(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_1$ | $f(\boldsymbol{a}, \boldsymbol{b}) \rightarrow \boldsymbol{b}$ |
-| **Splitter** (unfold)   | $`(\boldsymbol{a})_1 \xrightarrow{f} (\boldsymbol{b})_n`$ | $`f(\boldsymbol{a}) \rightarrow (\boldsymbol{b})_p`$ |
+| **Reduction** (fold)    | $(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_1$ | $f_\boldsymbol{b}(\boldsymbol{a}) \rightarrow \boldsymbol{b}$ |
+| **Splitter** (unfold)   | $`(\boldsymbol{a})_1 \xrightarrow{f} (\boldsymbol{b})_n`$ | $`f_p(\boldsymbol{a}) \rightarrow (\boldsymbol{b})_p`$ |
