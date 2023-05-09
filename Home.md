@@ -20,16 +20,6 @@ Each of these aspects is discussed below:
 - [Data-centric graph processing](https://github.com/knoepfel/meld/wiki/Data-centric-graph-processing)
 - [Higher-order functions](https://github.com/knoepfel/meld/wiki/Higher-order-functions)
 
-## Data-centric graph processing
-
 ## Higher-order functions
-
-| Higher-order function   | Product sequence mapping | User operation        |
-| ----------------------- | ------------------------ | --------------------- |
-| **Transform** (map)     | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_n`$ | $`f(\boldsymbol{a}) \rightarrow \boldsymbol{b}`$ |
-| **Filter**              | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{a})_m`$ | $`f(\boldsymbol{a}) \rightarrow \text{Bool}`$ |
-| **Monitor**             | $`(\boldsymbol{a})_n \xrightarrow{f} (\ \ )_0`$ | $`f(\boldsymbol{a}) \rightarrow \text{Void}`$ |
-| **Reduction** (fold)    | $`(\boldsymbol{a})_n \xrightarrow{f} (\boldsymbol{b})_1`$ | $`f(\boldsymbol{a}, \boldsymbol{b}) \rightarrow \boldsymbol{b}`$ |
-| **Splitter** (unfold)   | $`(\boldsymbol{a})_1 \xrightarrow{f} (\boldsymbol{b})_n`$ | $`f(\boldsymbol{a}) \rightarrow (\boldsymbol{b})_p`$ |
 
 ## User-defined operations
