@@ -1,3 +1,7 @@
+## Functions and $n$-tuples
+
+In this work, a user-defined $n$-ary operation $`f(a_0, a_1, \cdots, a_{n-1})`$ is equivalently expressed as $f(\boldsymbol{a})$, where $\boldsymbol{a}$ is an $n$-tuple representing the ordered sequence of elements $`(a_0, a_1, \cdots, a_{n-1})`$.  
+
 ## Sequences
 
 The documentation provided here uses a form of [sequence notation](https://en.wikipedia.org/wiki/Sequence):
