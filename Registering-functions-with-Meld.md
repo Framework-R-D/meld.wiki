@@ -70,7 +70,6 @@ DEFINE_MODULE(m) {
       //  ↑              ↑    ↑        ↑                          ↑  
       //  1              3    3        4                          5
 }
+```
 
 Observe that it is not strictly necessary to specify the data-processing level in which the products reside.
-
-```
